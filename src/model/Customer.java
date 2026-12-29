@@ -70,8 +70,16 @@ public class Customer {
      */
     @Override
     public boolean equals(Object o) {
-        // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Customer)) {
+            return false;
+        }
+        Customer customer = (Customer) o;
+        return sequenceNumber == customer.sequenceNumber
+                && Objects.equals(name, customer.name)
+                && Objects.equals(parcelId, customer.parcelId);
     }
 
     /**
@@ -80,8 +88,7 @@ public class Customer {
      */
     @Override
     public int hashCode() {
-        // TODO: implement this method as described in the Javadoc above.
-        return 0; // placeholder so that the class compiles: replace it
+        return Objects.hash(sequenceNumber, name, parcelId);
     }
 
     /**
@@ -90,7 +97,8 @@ public class Customer {
      */
     @Override
     public String toString() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return "Customer{sequenceNumber=" + sequenceNumber
+                + ", name='" + name + "'"
+                + ", parcelId='" + parcelId + "'}";
     }
 }
