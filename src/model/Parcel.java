@@ -126,15 +126,14 @@ public class Parcel {
      * @param collected the new collected status of the parcel
      */
     public void setCollected(boolean collected) {
-        // TODO: implement this method as described in the Javadoc above.
+        this.collected = collected;
     }
 
     /**
      * @return the volume of the parcel (length x width x height)
      */
     public double getVolume() {
-        // TODO: implement this method as described in the Javadoc above.
-        return 0.0; // placeholder so that the class compiles: replace it
+        return length * width * height;
     }
 
     /**
@@ -145,8 +144,14 @@ public class Parcel {
      */
     @Override
     public boolean equals(Object o) {
-        // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Parcel)) {
+            return false;
+        }
+        Parcel parcel = (Parcel) o;
+        return id.equals(parcel.id);
     }
 
     /**
@@ -154,8 +159,7 @@ public class Parcel {
      */
     @Override
     public int hashCode() {
-        // TODO: implement this method as described in the Javadoc above.
-        return 0; // placeholder so that the class compiles: replace it
+        return id.hashCode();
     }
 
     /**
@@ -164,7 +168,13 @@ public class Parcel {
      */
     @Override
     public String toString() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return "Parcel{id='" + id
+                + "', weight=" + weight
+                + ", length=" + length
+                + ", width=" + width
+                + ", height=" + height
+                + ", daysInDepot=" + daysInDepot
+                + ", collected=" + collected
+                + '}';
     }
 }
