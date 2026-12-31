@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -50,6 +51,68 @@ public final class ReportWriter {
      * @throws IOException if the file cannot be written
      */
     public static void writeReport(String filePath, ParcelMap parcelMap) throws IOException {
-        // TODO: implement this method as described in the Javadoc above.
+        if (parcelMap == null) {
+            throw new IllegalArgumentException("Parcel map must not be null");
+        }
+
+        List<Parcel> collectedParcels = new ArrayList<>();
+        List<Parcel> uncollectedParcels = new ArrayList<>();
+        for (Parcel parcel : parcelMap.getAllParcels()) {
+            if (parcel.isCollected()) {
+                collectedParcels.add(parcel);
+            } else {
+                uncollectedParcels.add(parcel);
+            }
+        }
+
+        Worker worker = new Worker("ReportWriter");
+        StringBuilder report = new StringBuilder();
+        report.append("=== END OF DAY REPORT ===").append(System.lineSeparator());
+        report.append("COLLECTED PARCELS:").append(System.lineSeparator());
+
+        double totalFees = 0.0;
+        if (collectedParcels.isEmpty()) {
+            report.append("(none)").append(System.lineSeparator());
+        } else {
+            for (Parcel parcel : collectedParcels) {
+                double fee = worker.calculateFee(parcel);
+                totalFees += fee;
+                report.append(parcel.getId())
+                        .append(" - £")
+                        .append(fee)
+                        .append(System.lineSeparator());
+            }
+        }
+
+        report.append("UNCOLLECTED PARCELS:").append(System.lineSeparator());
+        if (uncollectedParcels.isEmpty()) {
+            report.append("(none)").append(System.lineSeparator());
+        } else {
+            for (Parcel parcel : uncollectedParcels) {
+                report.append(parcel.getId())
+                        .append(", weight: ").append(parcel.getWeight())
+                        .append(", dimensions: ")
+                        .append(parcel.getLength()).append(" x ")
+                        .append(parcel.getWidth()).append(" x ")
+                        .append(parcel.getHeight())
+                        .append(", days in depot: ").append(parcel.getDaysInDepot())
+                        .append(System.lineSeparator());
+            }
+        }
+
+        totalFees = Math.round(totalFees * 100.0) / 100.0;
+        report.append("SUMMARY:").append(System.lineSeparator())
+                .append("Total parcels: ").append(parcelMap.size()).append(System.lineSeparator())
+                .append("Collected: ").append(collectedParcels.size()).append(System.lineSeparator())
+                .append("Uncollected: ").append(uncollectedParcels.size()).append(System.lineSeparator())
+                .append("Total fees collected: £").append(totalFees).append(System.lineSeparator());
+
+        try (PrintWriter writer = new PrintWriter(
+                new OutputStreamWriter(new FileOutputStream(filePath), StandardCharsets.UTF_8))) {
+            writer.print(report);
+            if (writer.checkError()) {
+                throw new IOException("Unable to write report to " + filePath);
+            }
+        }
     }
 }
