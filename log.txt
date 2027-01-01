@@ -1,0 +1,15 @@
+[2027-01-01 19:04:42] 15 parcels loaded from data/parcels.txt
+[2027-01-01 19:04:42] 15 customers loaded from data/customers.txt
+[2027-01-01 19:05:19] Parcel C101 collected by John Brown, fee £7.4
+[2027-01-01 19:05:28] Parcel C200 collected by Mary Smith, fee £7.4
+[2027-01-01 19:05:33] Parcel X59 collected by Sue Jones, fee £3.15
+[2027-01-01 19:05:35] Parcel C45 collected by Tim Baker, fee £13.0
+[2027-01-01 19:05:36] Parcel C105 collected by Brian Hunter, fee £20.7
+[2027-01-01 19:05:37] Parcel C112 collected by Aisha Patel, fee £8.25
+[2027-01-01 19:05:37] Parcel X210 collected by David Okafor, fee £12.06
+[2027-01-01 19:05:38] Parcel C88 collected by Emma Wilson, fee £4.8
+[2027-01-01 19:05:38] Parcel X73 collected by Liam O'Connor, fee £7.02
+[2027-01-01 19:05:39] Parcel C415 collected by Grace Mwangi, fee £28.4
+[2027-01-01 19:05:39] Parcel X120 collected by Oliver Chen, fee £1.31
+[2027-01-01 19:05:40] Parcel C250 collected by Sophie Turner, fee £10.9
+[2027-01-01 19:05:40] Parcel X301 collected by Hannah Lee, fee £4.41
