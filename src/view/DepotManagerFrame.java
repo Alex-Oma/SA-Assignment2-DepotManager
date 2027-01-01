@@ -20,7 +20,7 @@ public class DepotManagerFrame extends JFrame implements DepotController.DepotLi
 
     private static final long serialVersionUID = 1L;
 
-    private DepotController controller;
+    private final DepotController controller;
     private final ParcelListPanel parcelListPanel = new ParcelListPanel();
     private final CustomerQueuePanel customerQueuePanel = new CustomerQueuePanel();
     private final ProcessingPanel processingPanel = new ProcessingPanel();
@@ -33,7 +33,29 @@ public class DepotManagerFrame extends JFrame implements DepotController.DepotLi
      * @param controller the application's controller
      */
     public DepotManagerFrame(DepotController controller) {
-        // TODO: implement this constructor as described in the Javadoc above.
+        if (controller == null) {
+            throw new IllegalArgumentException("Controller must not be null");
+        }
+
+        this.controller = controller;
+        setTitle("Depot Manager");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout(8, 8));
+
+        JPanel inventoryPanel = new JPanel(new GridLayout(1, 2, 8, 0));
+        inventoryPanel.add(parcelListPanel);
+        inventoryPanel.add(customerQueuePanel);
+        add(inventoryPanel, BorderLayout.CENTER);
+
+        JPanel footerPanel = new JPanel(new BorderLayout(8, 8));
+        footerPanel.add(processingPanel, BorderLayout.CENTER);
+        footerPanel.add(new ControlPanel(controller, processingPanel), BorderLayout.SOUTH);
+        add(footerPanel, BorderLayout.SOUTH);
+
+        controller.addListener(this);
+        onDepotUpdated();
+        pack();
+        setLocationByPlatform(true);
     }
 
     /**
@@ -42,6 +64,7 @@ public class DepotManagerFrame extends JFrame implements DepotController.DepotLi
      */
     @Override
     public void onDepotUpdated() {
-        // TODO: implement this method as described in the Javadoc above.
+        parcelListPanel.refresh(controller.getParcelMap());
+        customerQueuePanel.refresh(controller.getCustomerQueue());
     }
 }

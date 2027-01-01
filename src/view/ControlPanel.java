@@ -13,6 +13,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.IOException;
 
 /** Holds the buttons the user interacts with to drive the simulation. */
 public class ControlPanel extends JPanel {
@@ -35,6 +36,41 @@ public class ControlPanel extends JPanel {
      * @param processingPanel the panel in which to show each processing result
      */
     public ControlPanel(DepotController controller, ProcessingPanel processingPanel) {
-        // TODO: implement this constructor as described in the Javadoc above.
+        if (controller == null || processingPanel == null) {
+            throw new IllegalArgumentException("Controller and processing panel must not be null");
+        }
+
+        setLayout(new FlowLayout(FlowLayout.CENTER));
+        add(processNextButton);
+        add(endDayButton);
+
+        processNextButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent event) {
+                ProcessingResult result = controller.processNextCustomer();
+                processingPanel.showResult(result);
+            }
+        });
+
+        endDayButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent event) {
+                try {
+                    controller.endDay("report.txt", "log.txt");
+                    JOptionPane.showMessageDialog(
+                            ControlPanel.this,
+                            "End-of-day report and log were written successfully.",
+                            "End Day",
+                            JOptionPane.INFORMATION_MESSAGE);
+                } catch (IOException exception) {
+                    JOptionPane.showMessageDialog(
+                            ControlPanel.this,
+                            "Unable to write the end-of-day report and log: "
+                                    + exception.getMessage(),
+                            "End Day Failed",
+                            JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
     }
 }
